@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fadinha App</title>
+    <!-- Tailwind CSS para estilização rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones do Lucide para o visual mobile -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rosa: '#FF2A6D',
+                        vermelho: '#E63946',
+                        fundo: '#0D0D0D',
+                        card: '#1A1A1A'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Esconder barras de rolagem para parecer mais com um app */
+        ::-webkit-scrollbar { display: none; }
+        body { -ms-overflow-style: none; scrollbar-width: none; }
+        .page { display: none; }
+        .page.active { display: block; }
+    </style>
+</head>
+<body class="bg-fundo text-white font-sans min-h-screen flex justify-center">
+
+    <!-- Container do Smartphone (Simulação de App Mobile) -->
+    <div class="w-full max-w-md bg-fundo min-h-screen relative shadow-2xl flex flex-col overflow-x-hidden border-x border-gray-800">
+        
+        <!-- DRAWER MENU (Menu Lateral) -->
+        <div id="drawer" class="fixed inset-y-0 left-0 w-64 bg-card z-50 transform -translate-x-full transition-transform duration-300 ease-in-out p-6 flex flex-col justify-between border-r border-gray-800">
+            <div>
+                <div class="flex justify-between items-center mb-8">
+                    <span class="text-2xl font-bold text-rosa">Fadinha</span>
+                    <button onclick="toggleDrawer()"><i data-lucide="x"></i></button>
+                </div>
+                <nav class="space-y-4">
+                    <button onclick="navigateTo('home')" class="flex items-center space-x-4 w-full p-2 hover:bg-gray-800 rounded"><i data-lucide="home"></i> <span>Início</span></button>
+                    <button onclick="navigateTo('home')" class="flex items-center space-x-4 w-full p-2 hover:bg-gray-800 rounded"><i data-lucide="compass"></i> <span>Descobrir</span></button>
+                    <button onclick="navigateTo('home')" class="flex items-center space-x-4 w-full p-2 hover:bg-gray-800 rounded"><i data-lucide="book-open"></i> <span>Biblioteca</span></button>
+                    <button onclick="navigateTo('configuracoes')" class="flex items-center space-x-4 w-full p-2 hover:bg-gray-800 rounded"><i data-lucide="settings"></i> <span>Configurações</span></button>
+                </nav>
+            </div>
+            <div class="border-t border-gray-800 pt-4 flex items-center space-x-3 cursor-pointer" onclick="navigateTo('perfil')">
+                <div class="w-10 h-10 rounded-full bg-rosa flex items-center justify-center font-bold">U</div>
+                <div>
+                    <p class="text-sm font-semibold">User_Fadinha</p>
+                    <p class="text-xs text-gray-400">Ver Perfil</p>
+                </div>
+            </div>
+        </div>
+        <!-- Overlay do Drawer -->
+        <div id="drawer-overlay" class="fixed inset-0 bg-black/50 z-40 hidden" onclick="toggleDrawer()"></div>
+
+        <!-- 1. TELA DE LOGIN -->
+        <div id="page-login" class="page active p-6 flex flex-col justify-between h-screen">
+            <div class="flex flex-col items-center justify-center flex-grow space-y-4">
+                <div class="w-24 h-24 bg-rosa rounded-full flex items-center justify-center shadow-[0_0_20px_#FF2A6D]">
+                    <i data-lucide="sparkles" class="w-12 h-12 text-white"></i>
+                </div>
+                <h1 class="text-4xl font-extrabold text-rosa tracking-wider">FADINHA</h1>
+                <p class="text-gray-400 text-sm">Sua plataforma de webcomics e novels</p>
+            </div>
+            
+            <div class="space-y-4 mb-8">
+                <div class="bg-card border border-rosa/20 rounded-xl p-4 text-center mb-4">
+                    <p class="text-xs text-rosa font-semibold uppercase tracking-wider">Oferta Especial</p>
+                    <p class="text-sm font-bold mt-1">5 Dias Grátis, depois R$ 10,99/mês</p>
+                </div>
+                <button onclick="navigateTo('home')" class="w-full bg-card border border-gray-700 p-3 rounded-xl flex items-center justify-center space-x-3 font-semibold hover:bg-gray-800 transition">
+                    <i data-lucide="chrome" class="text-vermelho"></i>
+                    <span>Entrar com o Google</span>
+                </button>
+                <button onclick="navigateTo('home')" class="w-full bg-rosa p-3 rounded-xl flex items-center justify-center space-x-3 font-semibold shadow-[0_4px_14px_rgba(255,42,109,0.4)] hover:opacity-90 transition">
+                    <i data-lucide="mail"></i>
+                    <span>Entrar com E-mail</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. TELA HOME -->
+        <div id="page-home" class="page h-screen flex flex-col">
+            <!-- Header -->
+            <header class="p-4 flex justify-between items-center bg-card/50 backdrop-blur sticky top-0 z-30">
+                <button onclick="toggleDrawer()"><i data-lucide="menu"></i></button>
+                <span class="text-xl font-bold text-rosa">Fadinha</span>
+                <button onclick="navigateTo('perfil')"><i data-lucide="user"></i></button>
+            </header>
+
+            <!-- Conteúdo com Rolagem -->
+            <main class="flex-grow overflow-y-auto p-4 space-y-6 pb-20">
+                <!-- Banner Principal -->
+                <div class="relative h-44 rounded-2xl overflow-hidden bg-gradient-to-r from-rosa to-vermelho p-4 flex flex-col justify-end shadow-lg cursor-pointer" onclick="navigateTo('detalhes')">
+                    <div class="absolute inset-0 bg-black/30"></div>
+                    <div class="relative z-10">
+                        <span class="bg-black/60 px-2 py-0.5 rounded text-xs font-bold text-rosa">DESTAQUE</span>
+                        <h2 class="text-xl font-bold mt-1">O Segredo da Borboleta</h2>
+                        <p class="text-xs text-gray-200">Novo capítulo disponível agora!</p>
+                    </div>
+                </div>
+
+                <!-- Gêneros -->
+                <div>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-gray-400 mb-3">Gêneros</h3>
+                    <div class="flex space-x-2 overflow-x-auto pb-2">
+                        <span class="bg-rosa/20 text-rosa px-4 py-1.5 rounded-full font-bold text-xs cursor-pointer">BL</span>
+                        <span class="bg-card text-white px-4 py-1.5 rounded-full font-bold text-xs cursor-pointer">GL</span>
+                        <span class="bg-card text-white px-4 py-1.5 rounded-full font-bold text-xs cursor-pointer">BG</span>
+                        <span class="bg-card text-white px-4 py-1.5 rounded-full font-bold text-xs cursor-pointer">Yaoi</span>
+                    </div>
+                </div>
+
+                <!-- Continuar Lendo -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-3">Continuar Lendo</h3>
+                    <div class="bg-card p-3 rounded-xl flex items-center space-x-3 cursor-pointer" onclick="navigateTo('leitor')">
+                        <div class="w-12 h-16 bg-gradient-to-b from-gray-700 to-gray-900 rounded-lg flex-shrink-0 flex items-center justify-center"><i data-lucide="book"></i></div>
+                        <div class="flex-grow">
+                            <h4 class="font-bold text-sm">Amor entre Linhas</h4>
+                            <p class="text-xs text-rosa">Capítulo 14 (Parado em 45%)</p>
+                        </div>
+                        <i data-lucide="play" class="text-rosa w-5 h-5 fill-current"></i>
+                    </div>
+                </div>
+
+                <!-- Popular na Fadinha -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-3">Popular na Fadinha</h3>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="space-y-1 cursor-pointer" onclick="navigateTo('detalhes')">
+                            <div class="h-36 bg-gradient-to-tr from-purple-900 to-rosa rounded-xl shadow-md"></div>
+                            <p class="text-xs font-semibold truncate">Laços de Sangue</p>
+                        </div>
+                        <div class="space-y-1 cursor-pointer" onclick="navigateTo('detalhes')">
+                            <div class="h-36 bg-gradient-to-tr from-pink-900 to-vermelho rounded-xl shadow-md"></div>
+                            <p class="text-xs font-semibold truncate">Corações Rivais</p>
+                        </div>
+                        <div class="space-y-1 cursor-pointer" onclick="navigateTo('detalhes')">
+                            <div class="h-36 bg-gradient-to-tr from-red-900 to-amber-600 rounded-xl shadow-md"></div>
+                            <p class="text-xs font-semibold truncate">Luz Oculta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mais Votados -->
+                <div>
+                    <h3 class="text-lg font-bold text-white mb-3">Mais Votados</h3>
+                    <div class="space-y-3">
+                        <div class="bg-card p-3 rounded-xl flex items-center justify-between cursor-pointer" onclick="navigateTo('detalhes')">
+                            <div class="flex items-center space-x-3">
+                                <span class="font-extrabold text-rosa text-lg w-5">1</span>
+                                <div class="w-10 h-12 bg-gray-800 rounded"></div>
+                                <div>
+                                    <p class="text-sm font-bold">Sob a Luz do Luar</p>
+                                    <p class="text-xs text-gray-400">9.9 ★ (42k votos)</p>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="text-gray-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- 3. DETALHES DA OBRA -->
+        <div id="page-detalhes" class="page h-screen flex flex-col overflow-y-auto pb-10">
+            <div class="relative h-64 bg-gradient-to-b from-rosa/50 to-fundo p-4 flex flex-col justify-between">
+                <div class="flex justify-between items-center">
+                    <button onclick="navigateTo('home')" class="bg-black/40 p-2 rounded-full"><i data-lucide="arrow-left"></i></button>
+                    <button class="bg-black/40 p-2 rounded-full"><i data-lucide="bookmark"></i></button>
+                </div>
+                <div class="flex items-end space-x-4">
+                    <div class="w-24 h-36 bg-gradient-to-tr from-purple-900 to-rosa rounded-xl shadow-xl flex-shrink-0"></div>
+                    <div class="pb-2">
+                        <span class="bg-vermelho px-2 py-0.5 rounded text-[10px] font-bold">BL / MANHWA</span>
+                        <h2 class="text-2xl font-bold mt-1">O Segredo da Borboleta</h2>
+                        <p class="text-xs text-gray-300">Autor: Studio Fadinha</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 space-y-6">
+                <!-- Sinopse -->
+                <div>
+                    <h3 class="font-bold text-gray-400 text-xs uppercase tracking-wider mb-2">Sinopse</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Em um mundo onde segredos moldam o destino, dois rivais descobrem que suas vidas estão interligadas por uma maldição antiga. Será o amor forte o suficiente para quebrar as asas do passado?
+                    </p>
+                </div>
+
+                <!-- Capítulos -->
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="font-bold text-lg">Capítulos (42)</h3>
+                        <span class="text-xs text-rosa cursor-pointer">Inverter ordem</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div onclick="navigateTo('leitor')" class="bg-card p-3 rounded-xl flex justify-between items-center cursor-pointer border border-rosa/30">
+                            <div>
+                                <p class="text-sm font-bold">Capítulo 1 — O Encontro</p>
+                                <p class="text-xs text-gray-400">Gratuito</p>
+                            </div>
+                            <i data-lucide="play" class="text-rosa w-4 h-4 fill-current"></i>
+                        </div>
+                        <div class="bg-card p-3 rounded-xl flex justify-between items-center opacity-60">
+                            <div>
+                                <p class="text-sm font-bold">Capítulo 2 — Sombras Ocultas</p>
+                                <p class="text-xs text-gray-400">Premium (Assinatura)</p>
+                            </div>
+                            <i data-lucide="lock" class="text-gray-400 w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comentários -->
+                <div>
+                    <h3 class="font-bold text-lg mb-3">Comentários</h3>
+                    <div class="space-y-4">
+                        <div class="bg-card p-3 rounded-xl space-y-2">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-6 h-6 rounded-full bg-vermelho flex items-center justify-center text-xs font-bold">A</div>
+                                    <span class="text-xs font-semibold">Aninha_Reader</span>
+                                </div>
+                                <span class="text-[10px] text-gray-500">Há 2 horas</span>
+                            </div>
+                            <p class="text-xs text-gray-300">Meu Deus, que arte maravilhosa! Já estou completamente apaixonada por esse casal!</p>
+                            <div class="flex items-center space-x-4 text-xs text-gray-400 pt-1">
+                                <button class="flex items-center space-x-1 hover:text-rosa"><i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i> <span>24</span></button>
+                                <button class="flex items-center space-x-1 hover:text-rosa"><i data-lucide="message-square" class="w-3.5 h-3.5"></i> <span>Responder</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. TELA LEITOR (ROLAGEM INFINITA + ZOOM) -->
+        <div id="page-leitor" class="page h-screen flex flex-col bg-black">
+            <!-- Controle do Topo -->
+            <header class="p-4 flex justify-between items-center bg-card/80 backdrop-blur fixed top-0 left-0 right-0 z-30 max-w-md mx-auto">
+                <button onclick="navigateTo('detalhes')"><i data-lucide="arrow-left"></i></button>
+                <span class="text-xs font-semibold">Capítulo 1</span>
+                <div class="flex space-x-3">
+                    <button onclick="zoomLeitor(0.1)"><i data-lucide="zoom-in"></i></button>
+                    <button onclick="zoomLeitor(-0.1)"><i data-lucide="zoom-out"></i></button>
+                </div>
+            </header>
+
+            <!-- Conteúdo de Rolagem Infinita (Simulado) -->
+            <div id="leitor-conteudo" class="flex-grow overflow-y-auto pt-16 pb-20 space-y-1 transition-transform duration-200 origin-top">
+                <div class="h-[500px] bg-gradient-to-b from-purple-900 to-indigo-900 flex items-center justify-center text-center p-6 border-b border-black">
+                    <p class="text-lg font-bold">PÁGINA DA WEBCOMIC / NOVEL<br><span class="text-xs text-gray-400">[Painel Ilustrativo 1]</span></p>
+                </div>
+                <div class="h-[500px] bg-gradient-to-b from-indigo-900 to-pink-900 flex items-center justify-center text-center p-6 border-b border-black">
+                    <p class="text-lg font-bold">CONTINUAÇÃO DO FLUXO VERTICAL<br><span class="text-xs text-gray-400">[Painel Ilustrativo 2]</span></p>
+                </div>
+                <div class="h-[500px] bg-gradient-to-b from-pink-900 to-fundo flex items-center justify-center text-center p-6">
+                    <p class="text-lg font-bold">FIM DO CAPÍTULO<br><button onclick="navigateTo('detalhes')" class="mt-4 bg-rosa text-white px-4 py-2 rounded-lg text-sm">Voltar para Detalhes</button></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. TELA DE PERFIL PERSONALIZÁVEL -->
+        <div id="page-perfil" class="page h-screen flex flex-col overflow-y-auto pb-10">
+            <header class="p-4 flex items-center space-x-4 bg-card/50">
+                <button onclick="navigateTo('home')"><i data-lucide="arrow-left"></i></button>
+                <span class="text-xl font-bold">Meu Perfil</span>
+            </header>
+
+            <!-- Customização Visual de Fundo -->
+            <div id="perfil-bg" class="h-40 bg-gradient-to-r from-rosa/40 to-vermelho/40 relative flex items-end p-4">
+                <div class="absolute top-4 right-4 bg-black/50 p-2 rounded-full cursor-pointer" onclick="alterarFundoPerfil()">
+                    <i data-lucide="palette" class="w-4 h-4 text-rosa"></i>
+                </div>
+                <!-- Avatar -->
+                <div class="w-20 h-20 rounded-full bg-rosa border-4 border-fundo flex items-center justify-center text-2xl font-bold translate-y-8 shadow-lg">
+                    U
+                </div>
+            </div>
+
+            <div class="p-4 mt-8 space-y-6">
+                <div>
+                    <h2 class="text-xl font-bold">User_Fadinha</h2>
+                    <p class="text-xs text-gray-400">Membro desde 2026</p>
+                    <p class="text-sm text-gray-300 mt-3 italic">"Amo histórias de romance e fantasia. BL é minha vida! 🌸"</p>
+                </div>
+
+                <div class="flex space-x-4 text-center border-y border-gray-800 py-3">
+                    <div class="flex-1"><p class="font-bold text-rosa">12</p><p class="text-xs text-gray-400">Seguindo</p></div>
+                    <div class="flex-1"><p class="font-bold text-rosa">145</p><p class="text-xs text-gray-400">Seguidores</p></div>
+                    <div class="flex-1"><p class="font-bold text-rosa">4</p><p class="text-xs text-gray-400">Listas</p></div>
+                </div>
+
+                <!-- Feed de Atividades Simulado -->
+                <div>
+                    <h3 class="font-bold text-sm text-gray-400 uppercase tracking-wider mb-3">Atividade Recente</h3>
+                    <div class="bg-card p-3 rounded-xl text-xs space-y-1">
+                        <p class="text-gray-300"><span class="font-bold text-white">Você</span> começou a seguir <span class="text-rosa">Ilustradora_Fada</span></p>
+                        <p class="text-gray-500 text-[10px]">Há 1 dia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. TELA DE CONFIGURAÇÕES -->
+        <div id="page-configuracoes" class="page h-screen flex flex-col">
+            <header class="p-4 flex items-center space-x-4 bg-card/50">
+                <button onclick="navigateTo('home')"><i data-lucide="arrow-left"></i></button>
+                <span class="text-xl font-bold">Configurações</span>
+            </header>
+
+            <main class="p-4 space-y-4">
+                <div class="bg-card rounded-xl overflow-hidden divide-y divide-gray-800 text-sm">
+                    <div class="p-4 flex justify-between items-center">
+                        <div class="flex items-center space-x-3"><i data-lucide="globe" class="w-4 h-4 text-gray-400"></i> <span>Idioma</span></div>
+                        <span class="text-xs text-rosa font-bold">Português (BR)</span>
+                    </div>
+                    <div class="p-4 flex justify-between items-center">
+                        <div class="flex items-center space-x-3"><i data-lucide="moon" class="w-4 h-4 text-gray-400"></i> <span>Tema Escuro</span></div>
+                        <div class="w-10 h-5 bg-rosa rounded-full p-0.5 cursor-pointer flex justify-end"><div class="w-4 h-4 bg-white rounded-full"></div></div>
+                    </div>
+                    <div class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-800/50" onclick="alert('Cache limpo!')">
+                        <div class="flex items-center space-x-3"><i data-lucide="trash-2" class="w-4 h-4 text-gray-400"></i> <span>Limpar Cache</span></div>
+                        <span class="text-xs text-gray-500">24.5 MB</span>
+                    </div>
+                    <div class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-800/50" onclick="alert('Obrigado pelo feedback!')">
+                        <div class="flex items-center space-x-3"><i data-lucide="heart" class="w-4 h-4 text-gray-400"></i> <span>Enviar Feedback</span></div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <!-- JavaScript para Interatividade e Navegação de Telas -->
+    <script>
+        // Inicializar ícones do Lucide
+        lucide.createIcons();
+
+        // Sistema de Rotas simples (SPA)
+        function navigateTo(pageId) {
+            // Fechar o drawer automaticamente ao mudar de tela
+            document.getElementById('drawer').classList.add('-translate-x-full');
+            document.getElementById('drawer-overlay').classList.add('hidden');
+
+            // Trocar tela ativa
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(`page-${pageId}`).classList.add('active');
+            
+            // Forçar o topo da página na nova tela
+            document.getElementById(`page-${pageId}`).scrollTop = 0;
+        }
+
+        // Abrir/Fechar Drawer Menu
+        function toggleDrawer() {
+            const drawer = document.getElementById('drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            drawer.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Sistema de Zoom Interativo no Leitor
+        let currentZoom = 1;
+        function zoomLeitor(amount) {
+            currentZoom += amount;
+            if (currentZoom < 0.8) currentZoom = 0.8;
+            if (currentZoom > 1.5) currentZoom = 1.5;
+            document.getElementById('leitor-conteudo').style.transform = `scale(${currentZoom})`;
+        }
+
+        // Alterar cor de fundo do perfil de forma randômica (Personalização)
+        function alterarFundoPerfil() {
+            const gradients = [
+                'from-purple-600 to-rosa',
+                'from-vermelho to-amber-500',
+                'from-blue-600 to-indigo-900',
+                'from-rosa to-vermelho'
+            ];
+            const randomGradient = gradients[Math.floor(Math.random() * gradients.length)];
+            const bgElement = document.getElementById('perfil-bg');
+            
+            // Resetar classes antigas de background e aplicar nova
+            bgElement.className = `h-40 bg-gradient-to-r ${randomGradient} relative flex items-end p-4`;
+        }
+    </script>
+</body>
+</html>
